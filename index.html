@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a26"><title>مغامرة توتة في الغابة المسحورة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101a26;--deep:#172b30;--forest:#203d36;--gold:#f3d58a;--cream:#fff4dc;--rose:#e9a9b9;--lilac:#c8b5e6;--ink:#29343a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:Cairo,sans-serif;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#34524b 0,#172a30 38%,#0c1520 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(2px 2px at 20px 30px,#ffe7a5 50%,transparent 55%),radial-gradient(1.5px 1.5px at 90px 80px,#fff 50%,transparent 55%),radial-gradient(1px 1px at 150px 20px,#e5c8ff 50%,transparent 55%);background-size:190px 130px;z-index:0}
+.fireflies{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 10% 70%,#e8d28a88 0 2px,transparent 5px),radial-gradient(circle at 85% 30%,#e8d28a88 0 2px,transparent 5px),radial-gradient(circle at 75% 80%,#d2b6ff88 0 2px,transparent 5px),radial-gradient(circle at 30% 20%,#e8d28a88 0 2px,transparent 5px)}
+.wrap{position:relative;z-index:1;min-height:100vh;padding:24px 14px 50px;display:flex;justify-content:center;align-items:center}
+.shell{width:min(100%,760px);position:relative;padding:12px;border:1px solid #c9a85c88;border-radius:28px;background:linear-gradient(135deg,#e8d49a22,#ffffff08);box-shadow:0 25px 80px #0008,inset 0 0 35px #e9ce7c12}
+.shell:before{content:"";position:absolute;inset:6px;border:1px solid #e7d49a44;border-radius:22px;pointer-events:none}
+.book{position:relative;min-height:660px;border-radius:20px;overflow:hidden;padding:clamp(25px,6vw,52px);background:linear-gradient(180deg,#203b3aee,#172a30f5 65%,#182431);border:1px solid #d6bd7a55}
+.book:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 5%,#e6ca7b1c,transparent 40%),linear-gradient(90deg,transparent 49.8%,#e8d69b12 50%,transparent 50.2%);pointer-events:none}
+.page{display:none;position:relative;z-index:1;animation:appear .6s ease both}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-art{text-align:center;font-size:clamp(35px,8vw,58px);line-height:1.45;filter:drop-shadow(0 0 14px #f5d78b66);margin:6px 0 18px}
+.eyebrow{text-align:center;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px}
+h1{font-family:Amiri,serif;font-size:clamp(37px,8vw,57px);font-weight:700;text-align:center;line-height:1.2;color:#fff0c9;text-shadow:0 3px 22px #eacb7a44;margin:12px 0}
+.sub{text-align:center;color:#e1dfd1;line-height:2.1;font-size:15px;max-width:520px;margin:0 auto 24px}
+.goldline{width:120px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card{background:#fff4dc0b;border:1px solid #e7d39b55;border-radius:20px;padding:20px;margin:20px 0;box-shadow:inset 0 0 25px #fff2}
+.btn{border:1px solid #f3d58a99;background:linear-gradient(135deg,#f2d68d,#d7b56b);color:#27332d;border-radius:999px;padding:13px 25px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px #d3ad5b33;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.pink{background:linear-gradient(135deg,#efc2d0,#c98da7);border-color:#f4d5df;color:#382a38}.center{text-align:center}
+.field{width:100%;border:1px solid #e8d39b88;background:#0c1920;color:#fff2d3;border-radius:13px;padding:14px;text-align:center;letter-spacing:3px;outline:none}
+.error{min-height:23px;text-align:center;color:#ffc1c9;font-size:13px;margin-top:8px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:20px auto}.unit{background:#09182088;border:1px solid #e5cc8c66;border-radius:14px;padding:10px 3px;text-align:center}.unit b{display:block;font-size:clamp(20px,5vw,29px);color:#f5d98f}.unit span{font-size:11px;color:#d4d0bd}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.choice{padding:16px 8px;border:1px solid #e5cc8c88;border-radius:16px;background:#f9eacb;color:#3a3930;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b99656;transition:.18s}.choice:hover{transform:translateY(-2px);background:#fff3d7}.choice:disabled{opacity:1}.choice.wrong{background:#efc5c8;border-color:#df9ea8}.choice.correct{background:#c9e0b7;border-color:#9fbd8c}
+.castle{font-size:72px;text-align:center;filter:drop-shadow(0 0 18px #f5d98f44);margin:12px 0}.forest-friends{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:28px;margin:16px auto}.friend{background:#ffffff10;border:1px solid #ffffff20;border-radius:16px;padding:7px 10px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.photo{background:#fff6e8;padding:8px 8px 13px;border-radius:5px;box-shadow:0 9px 24px #0005;transform:rotate(-2deg);color:#493a37}.photo:nth-child(even){transform:rotate(2deg)}.photo img{width:100%;height:230px;object-fit:cover;display:block;cursor:zoom-in}.photo figcaption{text-align:center;font-family:Amiri,serif;font-size:18px;padding-top:8px}
+.letter{background:linear-gradient(145deg,#fff2d9,#f5e3c5);color:#3b3b36;padding:23px;border-radius:5px;box-shadow:0 10px 25px #0004;font-family:Amiri,serif;font-size:21px;line-height:2.1;white-space:pre-line;transform:rotate(-.5deg)}
+.modal{display:none;position:fixed;inset:0;z-index:5;background:#050b10ed;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal img{max-width:100%;max-height:88vh;border:7px solid #fff4dc;border-radius:5px}.modal button{position:absolute;top:15px;left:15px;border:0;border-radius:50%;width:42px;height:42px;font-size:25px}
+.tiny{text-align:center;color:#b9b69f;font-size:11px;margin-top:22px}
+@media(max-width:480px){.wrap{padding:12px 8px 28px}.shell{padding:7px;border-radius:22px}.book{padding:26px 17px;min-height:620px}.photo img{height:185px}.choices{gap:9px}.choice{padding:14px 5px;font-size:14px}}
+</style></head>
+<body><div class="fireflies"></div><div class="wrap"><div class="shell"><main class="book">
+<section class="page active" id="p0">
+<div class="hero-art">🏰 ✨ 🧚🏻‍♀️</div><div class="eyebrow">ONCE UPON A TIME · A MAGICAL TALE</div>
+<h1>في مملكة بعيدة…<br>كانت فيه أميرة اسمها توتة</h1>
+<p class="sub">وفي ليلة مليانة نجوم، وصلها كتاب قديم عليه ختم سحري…<br>بيقول إن جوا الغابة حكاية مستنياها هي وبس.</p>
+<div class="castle">🏰</div><div class="goldline"></div>
+<div class="eyebrow">الوقت المتبقي لعيد ميلاد الأميرة</div>
+<div class="countdown"><div class="unit"><b id="days">00</b><span>يوم</span></div><div class="unit"><b id="hours">00</b><span>ساعة</span></div><div class="unit"><b id="minutes">00</b><span>دقيقة</span></div><div class="unit"><b id="seconds">00</b><span>ثانية</span></div></div>
+<div class="card"><p class="sub" style="margin-bottom:12px">عشان تفتحي بوابة المملكة، اكتبي كلمة السر السحرية 🔮</p><input id="pass" class="field" placeholder="TOTA" maxlength="20"><div class="center" style="margin-top:15px"><button class="btn" onclick="unlock()">افتحي البوابة ✨</button></div><div class="error" id="passError"></div></div>
+<div class="tiny">حكاية اتعملت بحب مخصوص لتوتة ♡</div>
+</section>
+<section class="page" id="p1">
+<div class="hero-art">🧚🏻‍♀️ 🌟 🦋</div><div class="eyebrow">CHAPTER ONE · THE FAIRY'S MESSAGE</div>
+<h1>أهلًا يا أميرة توتة!</h1><p class="sub">أنا تِنة ورنّة… وجيت من بلاد الخيال عشان أقولك إن مغامرتك بدأت.<br>الغابة المسحورة مليانة أسرار، وفي أصحاب مستنيين يساعدوكي.</p>
+<div class="forest-friends"><span class="friend">🧚🏻‍♀️</span><span class="friend">🐿️</span><span class="friend">🦉</span><span class="friend">🍄</span><span class="friend">✨</span></div>
+<div class="card center"><div style="font-size:44px">📜</div><p style="line-height:2">قدامك لغز قديم…<br>لو حلّيتيه، هتفتحي أول باب في الحكاية.</p></div>
+<div class="center"><button class="btn pink" onclick="go(2)">يلا ندخل الغابة 🌲</button></div>
+</section>
+<section class="page" id="p2">
+<div class="hero-art">🌲 🧙🏻‍♀️ 🍎</div><div class="eyebrow">CHAPTER TWO · THE ENCHANTED FOREST</div>
+<h1>الساحرة الشريرة خبّت سر!</h1>
+<p class="sub">الساحرة عايزة تمنع الأميرة من الوصول للكنز، لكنها سابت لغز في نص الغابة.<br>سبع أقزام قالولنا إن الحل في مكان بدأت عنده حكاية جميلة…<br><b style="color:#f4d88e">تفتكري كان فين؟</b></p>
+<div class="forest-friends"><span class="friend">⛏️</span><span class="friend">🧔🏻</span><span class="friend">🧔🏼</span><span class="friend">🧔🏽</span><span class="friend">🧔🏾</span><span class="friend">🧔🏻</span><span class="friend">🧔🏼</span><span class="friend">🧔🏽</span></div>
+<div class="choices">
+<button class="choice" onclick="answer(this,true)">🌷 وسط البلد</button>
+<button class="choice" onclick="answer(this,false)">🏛️ التحرير</button>
+<button class="choice" onclick="answer(this,false)">🌸 الزمالك</button>
+<button class="choice" onclick="answer(this,false)">✨ زايد</button>
+</div><div class="error" id="quizError"></div><div class="tiny">فكري كويس يا أميرة… الأقزام السبعة واثقين فيكي ♡</div>
+</section>
+<section class="page" id="p3">
+<div class="hero-art">🎉 🧚🏻‍♀️ 🏰</div><div class="eyebrow">CHAPTER THREE · THE SPELL IS BROKEN</div>
+<h1>برافو يا توتة! ✨</h1><p class="sub">عرفتي السر… كانت وسط البلد!<br>وهنا بدأت واحدة من أجمل صفحات الحكاية، يوم 2 يونيو 2024.<br>الساحرة خسرت، والذكرى فضلت منورة زي النجمة.</p>
+<div class="castle">🌟</div><div class="card center"><p style="line-height:2">الأقزام السبعة بيقولولك: شاطرة يا أميرة!<br>وتِنة ورنّة عندها هدية تانية مستنياكي…</p></div>
+<div class="center"><button class="btn" onclick="go(4)">افتحي صندوق الذكريات 🎁</button></div>
+</section>
+<section class="page" id="p4">
+<div class="hero-art">🧚🏻‍♀️ 📸 🌼</div><div class="eyebrow">CHAPTER FOUR · THE MEMORY TREASURE</div>
+<h1>كنز الذكريات</h1><p class="sub">كل صورة جوه الصندوق دي نجمة من نجوم حكايتنا…<br>اضغطي على الصورة عشان تكبر وتعيشي اللحظة من جديد.</p>
+<div class="gallery">
+<figure class="photo"><img src="photos/1000714965.webp" alt="ذكرى من الصور" onclick="zoom(this)"><figcaption>ضحكتك اللي بتنور الدنيا</figcaption></figure>
+<figure class="photo"><img src="photos/1000714966.webp" alt="ذكرى من الصور" onclick="zoom(this)"><figcaption>تفصيلة صغيرة وغالية</figcaption></figure>
+<figure class="photo"><img src="photos/1000714967.webp" alt="ذكرى من الصور" onclick="zoom(this)"><figcaption>يوم حلو من أيامنا</figcaption></figure>
+<figure class="photo"><img src="photos/1000714968.webp" alt="ذكرى من الصور" onclick="zoom(this)"><figcaption>صورة ليها حكاية</figcaption></figure>
+<figure class="photo"><img src="photos/1000714969.webp" alt="ذكرى من الصور" onclick="zoom(this)"><figcaption>من أجمل تفاصيل الحكاية</figcaption></figure>
+</div><div class="center"><button class="btn pink" onclick="go(5)">آخر مفاجأة يا أميرة 💌</button></div>
+</section>
+<section class="page" id="p5">
+<div class="hero-art">🌙 💗 🧚🏻‍♀️</div><div class="eyebrow">THE LAST PAGE · FROM MY HEART</div>
+<h1>رسالة من فارس الحكاية</h1>
+<div class="letter">يا توتة،
+
+في كل حكاية أميرة بتقابل مغامرات كتير، بس أجمل حاجة فيها مش القصر ولا السحر… أجمل حاجة هي الناس اللي بيخلّوا الرحلة تستاهل.
+
+يمكن الكلام ساعات ميعرفش يوصف اللي جوانا، بس حابب تعرفي إن ليكي مكانة خاصة جدًا عندي، وإن كل ذكرى حلوة بينا ليها قيمة كبيرة.
+
+كل سنة وإنتِ طيبة يا أجمل أميرة، ويا رب أيامك الجاية تبقى مليانة ضحك وفرحة وحاجات شبه قلبك الحلو.
+
+من فارس حكايتك ❤️</div>
+<div class="center" style="margin-top:24px"><button class="btn" onclick="go(0)">ارجعي لبداية الحكاية ↺</button></div><div class="tiny">وعاشوا حكاية لسه بتتكتب… ♡</div>
+</section>
+</main></div></div>
+<div class="modal" id="modal" onclick="this.classList.remove('open')"><button>×</button><img id="modalImg" alt="صورة مكبرة"></div>
+<script>
+let current=0;function go(n){document.getElementById('p'+current).classList.remove('active');current=n;document.getElementById('p'+current).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function unlock(){if(document.getElementById('pass').value.trim().toUpperCase()==='TOTA'){document.getElementById('passError').textContent='';go(1)}else document.getElementById('passError').textContent='البوابة لسه مقفولة… جربي كلمة السر تاني يا أميرة'}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function answer(btn,ok){let all=document.querySelectorAll('.choice');all.forEach(x=>x.disabled=true);if(ok){btn.classList.add('correct');document.getElementById('quizError').textContent='';setTimeout(()=>go(3),700)}else{btn.classList.add('wrong');document.getElementById('quizError').textContent='الساحرة ضللتك! جربي اختيار تاني 🪄';setTimeout(()=>all.forEach(x=>{x.disabled=false;x.classList.remove('wrong')}),850)}}
+function zoom(img){document.getElementById('modalImg').src=img.src;document.getElementById('modal').classList.add('open')}
+function tick(){let n=new Date(),t=new Date(n.getFullYear(),11,17);if(n>=t)t=new Date(n.getFullYear()+1,11,17);let d=t-n;let vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
+</script></body></html>
